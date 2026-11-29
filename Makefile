@@ -1,4 +1,9 @@
-SHELL := C:/Program Files/Git/bin/sh.exe
+ifeq ($(OS),Windows_NT)
+	SHELL := C:/Program Files/Git/bin/sh.exe
+else
+	SHELL := sh
+endif
+
 start:
 	npm i express  
 	npm i make
