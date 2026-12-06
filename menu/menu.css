@@ -1,0 +1,208 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: url("/galere/фон.jpg") no-repeat center center / cover;
+
+  padding: 16px;
+}
+
+.menu-container {
+  width: 100%;
+  max-width: 420px;
+  background: rgba(15, 15, 25, 0.88);
+  border: 2px solid #4a4e69;
+  border-radius: 12px;
+  padding: 28px 24px;
+  text-align: center;
+}
+
+.game-title {
+  font-size: 28px;
+  margin-bottom: 22px;
+  color: #ffd166;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+}
+
+.name-box {
+  margin-bottom: 16px;
+}
+
+.name-box.hidden {
+  display: none;
+}
+
+.name-box input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid #6c757d;
+  background: #b1b1b1;
+  color: #2e2e2e;
+  font-size: 16px;
+  outline: none;
+}
+
+.slots-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 22px;
+  width: 100%;
+  max-width: 420px;
+  background: rgba(0, 0, 0, 0.6);
+  border: 2px solid #292929;
+  border-radius: 12px;
+  padding: 12px 12px;
+  text-align: center;
+}
+.slot {
+  display: flex;
+  gap: 12px;
+  align-items: stretch;
+  margin-bottom: 22px;
+}
+.slot .slots-list {
+  margin-bottom: 0;
+  flex: 1;
+}
+.player_class {
+  padding: 8px 7px;
+  border-radius: 8px;
+  background: #2c2c2c;
+  color: #e0e0e0;
+  border: 2px solid #6b6b6b;
+  font-size: 16px;
+  text-transform: capitalize;
+  transition: all 0.2s ease;
+}
+.player_class:hover {
+  border-color: #bbbbbb;
+  transform: translateY(2px);
+  transform: translateX(2px);
+}
+.player_class.active {
+  background: #3a3a4a;
+  border-color: #ffd166;
+  color: #ffd166;
+  box-shadow: 0 0 12px rgba(255, 209, 102, 0.35);
+}
+.player_class[data-class="mage"].active {
+  background: rgba(58, 134, 255, 0.25);
+  border-color: #3a86ff;
+  color: #8ecae6;
+  box-shadow: 0 0 12px rgba(58, 134, 255, 0.5);
+}
+
+.player_class[data-class="warrior"].active {
+  background: rgba(230, 57, 70, 0.25);
+  border-color: #e63946;
+  color: #ffb3ba;
+  box-shadow: 0 0 12px rgba(230, 57, 70, 0.5);
+}
+.class_slot {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 50px;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  min-width: 115px;
+}
+.class_slot.hidden {
+  display: none;
+}
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0px 30px;
+  width: 100%;
+  max-width: 420px;
+  background: rgba(0, 0, 0, 0.6);
+  border: 2px solid #292929;
+  border-radius: 12px;
+  padding: 12px 12px;
+  text-align: center;
+}
+.slot-btn {
+  padding: 12px 14px;
+  background: #2c2c2c;
+  color: #e0e0e0;
+  border: 2px solid #6b6b6b;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  text-align: left;
+  transition: 0.2s;
+}
+
+.slot-btn:hover {
+  border-color: #b3b3b3;
+}
+
+.slot-btn.active {
+  background: #9c9c9c;
+  color: #202020;
+  font-weight: bold;
+}
+
+.main-btn,
+.secondary-btn {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.main-btn.play {
+  background: #0f8300;
+  color: #cecece;
+}
+
+.main-btn.play:hover {
+  background: #15ff00;
+  color: #292929;
+}
+
+.secondary-btn {
+  background: #3f3f3f;
+  color: #c2c2c2;
+  font-size: 14px;
+  padding: 8px;
+}
+
+.secondary-btn:hover {
+  background: #c2c2c2;
+  color: #292929;
+}
+
+.main-btn.exit {
+  background: #460000;
+  color: #ffffff;
+}
+
+.main-btn.exit:hover {
+  background: #ce0018;
+}
+
+.status-msg {
+  margin-top: 14px;
+  font-size: 14px;
+  color: #ffd166;
+  min-height: 20px;
+}

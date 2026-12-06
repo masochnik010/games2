@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Пошаговая RPG — Главное меню</title>
+    <link rel="stylesheet" href="menu.css" />
+  </head>
+  <body>
+    <div>
+      <div id="name-box" class="name-box hidden">
+        <input type="text" id="hero-name" placeholder=" кто ты воин?" />
+      </div>
+
+      <div class="slot">
+        <div class="slots-list" id="slots-list">
+          <button class="slot-btn" data-slot="1">Слот 1: Загрузка...</button>
+          <button class="slot-btn" data-slot="2">Слот 2: Загрузка...</button>
+          <button class="slot-btn" data-slot="3">Слот 3: Загрузка...</button>
+        </div>
+        <div class="class_slot">
+          <button class="player_class" data-class="mage">маг</button>
+          <button class="player_class" data-class="warrior">мечник</button>
+        </div>
+      </div>
+
+      <!-- Основные кнопки управления -->
+      <div class="actions">
+        <button id="play-btn" class="main-btn play">Играть</button>
+        <button id="delete-btn" class="secondary-btn">Очистить слот</button>
+        <button id="exit-btn" class="main-btn exit">Выход</button>
+      </div>
+
+      <p id="status-msg" class="status-msg"></p>
+    </div>
+
+    <script src="menu.js"></script>
+  </body>
+</html>
