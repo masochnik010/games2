@@ -105,7 +105,7 @@ playBtn.addEventListener("click", () => {
   sessionStorage.setItem("currentPlayer", JSON.stringify(saveData));
 
   // Переходим на страницу самой игры (путь поправишь под имя своего HTML-файла в папке games)
-  window.location.href = "../games/games.html";
+  window.location.href = "../games/game.html";
 });
 
 // Кнопка "Очистить слот" (удобно для тестов)

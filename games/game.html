@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Пошаговая RPG — Игра</title>
+    <link rel="stylesheet" href="game.css" />
+  </head>
+  <body>
+    <div class="game-layout">
+      <!-- Левая колонка: персонаж, статы, экипировка -->
+      <aside class="hero-panel">
+        <div class="hero-header">
+          <h2 id="hero-name">Герой</h2>
+          <span id="hero-class" class="hero-badge">Мечник</span>
+        </div>
+
+        <div class="hero-bars">
+          <div class="bar-row">
+            <span>HP</span>
+            <div class="bar-track">
+              <div id="hp-fill" class="bar-fill hp"></div>
+            </div>
+            <span id="hp-text">130 / 130</span>
+          </div>
+          <div class="bar-row">
+            <span>MP</span>
+            <div class="bar-track">
+              <div id="mp-fill" class="bar-fill mp"></div>
+            </div>
+            <span id="mp-text">30 / 30</span>
+          </div>
+        </div>
+
+        <ul id="hero-stats" class="hero-stats">
+          <li>Уровень: <span id="stat-level">1</span></li>
+          <li>Опыт: <span id="stat-xp">0</span></li>
+          <li>Атака: <span id="stat-atk">14</span></li>
+          <li>Маг. атака: <span id="stat-atk-mag">0</span></li>
+          <li>Защита: <span id="stat-def">10</span></li>
+          <li>Маг. защита: <span id="stat-def-mag">4</span></li>
+          <li>Золото: <span id="stat-gold">50</span></li>
+        </ul>
+
+        <div class="equipment-box">
+          <h3>Снаряжение</h3>
+          <div class="equip-slot" data-slot="slot1">
+            Слот 1 (оружие / посох): пусто
+          </div>
+          <div class="equip-slot" data-slot="slot2">
+            Слот 2 (щит / книга): пусто
+          </div>
+          <div class="equip-slot" data-slot="slot4">
+            Слот 4 (броня / мантия): пусто
+          </div>
+          <div class="equip-slot" data-slot="slot5">
+            Слот 5 (аксессуар): пусто
+          </div>
+          <div class="equip-slot" data-slot="slot6">
+            Слот 6 (артефакты 0/2): пусто
+          </div>
+        </div>
+
+        <button id="back-menu-btn" class="menu-back-btn">В меню</button>
+      </aside>
+
+      <!-- Правая часть: игровая зона сверху, выбор хода и логи снизу -->
+      <main class="main-area">
+        <section id="arena" class="arena">
+          <div class="location-label" id="location-name">Хаб</div>
+
+          <!-- Позиция игрока слева -->
+          <div id="player-spot" class="unit-spot player-spot">
+            <img id="player-sprite" class="unit-sprite" src="" alt="Игрок" />
+          </div>
+
+          <!-- 4 позиции врагов ромбом справа -->
+          <div class="enemies-diamond">
+            <div
+              class="unit-spot enemy-spot pos-top"
+              data-enemy-index="0"
+            ></div>
+            <div
+              class="unit-spot enemy-spot pos-left"
+              data-enemy-index="1"
+            ></div>
+            <div
+              class="unit-spot enemy-spot pos-right"
+              data-enemy-index="2"
+            ></div>
+            <div
+              class="unit-spot enemy-spot pos-bottom"
+              data-enemy-index="3"
+            ></div>
+          </div>
+        </section>
+
+        <div class="bottom-row">
+          <section id="actions-panel" class="actions-panel">
+            <h3>Выбор хода</h3>
+            <div id="actions-buttons" class="actions-buttons">
+              <button class="action-btn" data-action="attack">Атака</button>
+              <button class="action-btn" data-action="magic">Магия</button>
+              <button class="action-btn" data-action="defend">Защита</button>
+              <button class="action-btn" data-action="inventory">
+                Инвентарь
+              </button>
+            </div>
+          </section>
+
+          <section class="log-panel">
+            <h3>Логи</h3>
+            <div id="battle-log" class="battle-log"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script src="vrag.js"></script>
+    <script src="loc.js"></script>
+    <script src="lyt.js"></script>
+    <script src="nps.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>
