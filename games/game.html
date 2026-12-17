@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Пошаговая RPG — Игра</title>
-    <link rel="stylesheet" href="game.css" />
+    <link rel="stylesheet" href="/games/game.css" />
   </head>
   <body>
     <div class="game-layout">
@@ -102,8 +102,24 @@
               <button class="action-btn" data-action="attack">Атака</button>
               <button class="action-btn" data-action="magic">Магия</button>
               <button class="action-btn" data-action="defend">Защита</button>
-              <button class="action-btn" data-action="inventory">
-                Инвентарь
+            </div>
+
+            <!-- Контейнер для кнопок NPS (показывается в мирных зонах) -->
+            <div id="nps-buttons" class="actions-buttons"></div>
+
+            <!-- Контейнер для кнопок перехода между локациями -->
+            <div id="travel-buttons" class="actions-buttons"></div>
+            <!-- Кнопка поиска врагов в опасных локациях -->
+            <div id="battle-start-box" class="actions-buttons hidden">
+              <button id="start-battle-btn" class="action-btn">
+                Искать врагов
+              </button>
+            </div>
+
+            <!-- Кнопка инвентаря (доступна всегда: и в мирной зоне, и в бою) -->
+            <div class="actions-buttons">
+              <button id="open-inventory-btn" class="action-btn">
+                Инвентарь (0/45)
               </button>
             </div>
           </section>
@@ -115,11 +131,55 @@
         </div>
       </main>
     </div>
+    <!-- Окно взаимодействия с NPS -->
+    <div id="nps-modal" class="nps-modal hidden">
+      <div class="nps-modal-card">
+        <div class="nps-modal-header">
+          <div class="nps-modal-title">
+            <img id="nps-modal-avatar" src="" alt="NPS" />
+            <div>
+              <h3 id="nps-modal-name">Имя</h3>
+              <span id="nps-modal-gold">Золото: 50</span>
+            </div>
+          </div>
+          <button id="nps-modal-close" class="nps-close-btn">Закрыть</button>
+        </div>
+        <div id="nps-modal-body" class="nps-modal-body"></div>
+      </div>
+    </div>
+    <!-- Окно инвентаря 9x5 (45 слотов) -->
+    <div id="inventory-modal" class="nps-modal hidden">
+      <div class="nps-modal-card inv-modal-card">
+        <div class="nps-modal-header">
+          <div class="nps-modal-title">
+            <h3>Инвентарь (9×5)</h3>
+            <span id="inv-slots-counter">Занято: 0 / 45</span>
+          </div>
+          <button id="inventory-modal-close" class="nps-close-btn">
+            Закрыть
+          </button>
+        </div>
 
-    <script src="vrag.js"></script>
-    <script src="loc.js"></script>
-    <script src="lyt.js"></script>
-    <script src="nps.js"></script>
-    <script src="game.js"></script>
+        <div class="inv-content">
+          <!-- Сетка 9 на 5 -->
+          <div id="inventory-grid" class="inventory-grid"></div>
+
+          <!-- Панель выбранного предмета снизу -->
+          <div id="inventory-details" class="inventory-details">
+            <span class="nps-row-sub"
+              >Выберите ячейку с предметом, чтобы надеть, использовать или
+              продать.</span
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="/games/vrag.js"></script>
+    <script src="/games/loc.js"></script>
+    <script src="/games/lyt.js"></script>
+    <script src="/games/nps.js"></script>
+    <script src="/games/dvijok.js"></script>
+    <script src="/games/game.js"></script>
   </body>
 </html>

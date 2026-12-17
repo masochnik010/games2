@@ -4,9 +4,15 @@ else
 	SHELL := sh
 endif
 
-start:
+
+install:
 	npm i express  
 	npm i make
+	npm install
+
+start:
+	node index.js
+
 publish:
 	npm publish --dry-run
 lint:

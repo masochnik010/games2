@@ -83,7 +83,7 @@ playBtn.addEventListener("click", () => {
       def: isMage ? 2 : 10,
       defMag: isMage ? 8 : 4,
       gold: 50,
-      location: "hub",
+      location: "centre",
       equipment: {
         slot1: null,
         slot2: null,
